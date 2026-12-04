@@ -401,3 +401,101 @@ $('#timerBtn').addEventListener('click',()=>{
   $('#timerBtn').textContent='Pause timer';
   timerInterval=setInterval(()=>{timerRemaining--;updateTimer();if(timerRemaining<=0){clearInterval(timerInterval);timerInterval=null;$('#timerBtn').textContent='Start again';toast('Five minutes done. Nice work! ✨')}},1000);
 });
+// ===== BLOOM BREATHING GUIDE =====
+(() => {
+  const start = document.getElementById('breathStart');
+  const stop = document.getElementById('breathStop');
+  const circle = document.getElementById('breathCircle');
+  const label = document.getElementById('breathLabel');
+  const count = document.getElementById('breathCount');
+
+  if (!start || !stop || !circle || !label || !count) return;
+
+  let running = false;
+  let elapsed = 0;
+  let phaseTimer = null;
+  let sessionTimer = null;
+  let phase = 'inhale';
+
+  function animate(scale, duration) {
+    circle.style.transition = `transform ${duration}s ease-in-out`;
+    circle.style.transform = `scale(${scale})`;
+  }
+
+  function setPhase(next) {
+    phase = next;
+
+    if (phase === 'inhale') {
+      label.textContent = 'Breathe in';
+      animate(1.2, 4);
+    } else {
+      label.textContent = 'Breathe out';
+      animate(0.88, 6);
+    }
+  }
+
+  function nextPhase() {
+    if (!running) return;
+
+    const duration = phase === 'inhale' ? 4 : 6;
+
+    phaseTimer = setTimeout(() => {
+      if (!running) return;
+      setPhase(phase === 'inhale' ? 'exhale' : 'inhale');
+      nextPhase();
+    }, duration * 1000);
+  }
+
+  function clearTimers() {
+    clearTimeout(phaseTimer);
+    clearInterval(sessionTimer);
+  }
+
+  function reset() {
+    clearTimers();
+    running = false;
+    elapsed = 0;
+    label.textContent = 'Ready?';
+    count.textContent = '60 seconds · Go at your own pace';
+    start.disabled = false;
+    start.innerHTML = 'Start breathing <span>→</span>';
+    stop.disabled = true;
+    animate(1, 0.35);
+  }
+
+  function complete() {
+    clearTimers();
+    running = false;
+    label.textContent = 'Lovely!';
+    count.textContent = 'One minute complete · Take a moment';
+    start.disabled = false;
+    start.innerHTML = 'Start again <span>→</span>';
+    stop.disabled = true;
+    animate(1, 0.5);
+  }
+
+  start.addEventListener('click', () => {
+    if (running) return;
+
+    running = true;
+    elapsed = 0;
+    start.disabled = true;
+    start.textContent = 'Breathing…';
+    stop.disabled = false;
+
+    setPhase('inhale');
+    nextPhase();
+
+    sessionTimer = setInterval(() => {
+      elapsed++;
+      const remaining = Math.max(0, 60 - elapsed);
+      count.textContent = `${remaining} seconds remaining · Keep it comfortable`;
+
+      if (elapsed >= 60) complete();
+    }, 1000);
+  });
+
+  stop.addEventListener('click', reset);
+
+  reset();
+})();
