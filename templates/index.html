@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbf8ff">
+  <title>Bloom — Student Stress Companion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="Bloom home"><span class="brand-mark">✿</span><span>Bloom<span class="brand-dot">.</span></span></a>
+      <div class="side-label">YOUR SPACE</div>
+      <nav class="nav">
+        <button class="nav-item active" data-view="home"><span>⌂</span> Overview</button>
+        <button class="nav-item" data-view="chat"><span>☁</span> Talk it out <i class="nav-new">AI</i></button>
+        <button class="nav-item" data-view="planner"><span>▦</span> Study planner</button>
+        <button class="nav-item" data-view="toolkit"><span>♡</span> Calm toolkit</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="side-note"><div class="note-icon">🌱</div><b>Little steps count.</b><p>You don't have to figure everything out today.</p></div>
+        <div class="privacy"><span class="privacy-dot"></span> Your space, your pace</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuBtn" aria-label="Open menu">☰</button>
+        <div class="breadcrumb">Your wellbeing space <span>/</span> <b id="crumb">Overview</b></div>
+        <div class="top-actions"><span class="today" id="todayLabel"></span><div class="avatar">🌼</div></div>
+      </header>
+
+      <section class="view active" id="view-home">
+        <div class="welcome-row">
+          <div><div class="eyebrow"><span class="sparkle">✦</span> A LITTLE SPACE FOR YOU</div>
+            <h1>Hey there, <span class="gradient-text">sunshine.</span></h1>
+            <p class="subheading">Take a breath. You're doing better than you think.</p></div>
+          <div class="welcome-art"><div class="sun">☀</div><div class="cloud">☁</div><div class="plant">🌷</div></div>
+        </div>
+
+        <div class="hero-card">
+          <div class="hero-copy"><div class="hero-kicker">A GENTLE REMINDER</div><h2>You are more than<br>your to-do list.</h2><p>Progress isn't always loud. Sometimes it's just showing up, trying again, and being kind to yourself.</p><button class="btn btn-light" data-go="toolkit">Find a moment of calm <span>↗</span></button></div>
+          <div class="hero-illustration"><div class="orb orb-a"></div><div class="orb orb-b"></div><div class="book-stack">📚</div><div class="hero-flower">🌼</div><div class="tiny-star">✦</div></div>
+        </div>
+
+        <div class="section-heading"><div><div class="eyebrow">CHECK IN WITH YOURSELF</div><h2>How are you feeling today?</h2></div><span class="soft-tag">No wrong answers</span></div>
+        <div class="mood-grid" id="moodGrid">
+          <button class="mood-card" data-mood="Great"><span>😄</span><b>Great</b><small>On top of it</small></button>
+          <button class="mood-card" data-mood="Okay"><span>🙂</span><b>Okay</b><small>Taking it steady</small></button>
+          <button class="mood-card" data-mood="Stressed"><span>😵‍💫</span><b>Stressed</b><small>A lot on my mind</small></button>
+          <button class="mood-card" data-mood="Low"><span>🥺</span><b>A little low</b><small>Need some kindness</small></button>
+          <button class="mood-card" data-mood="Tired"><span>😴</span><b>Tired</b><small>Running low</small></button>
+        </div>
+        <div class="dashboard-grid">
+          <article class="panel focus-panel"><div class="panel-top"><div><div class="eyebrow">YOUR NEXT SMALL WIN</div><h3>Make today feel lighter</h3></div><span class="panel-icon lilac">✧</span></div><p>Pick one thing. Give it a little attention. That's enough to begin.</p><div class="progress-wrap"><div class="progress-meta"><span>Today's focus</span><b id="taskProgress">0 / 0 done</b></div><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div></div><button class="text-link" data-go="planner">Open my planner <span>→</span></button></article>
+          <article class="panel quote-panel"><div class="quote-mark">“</div><p>You don't need to see the whole staircase. Just take the first step.</p><span>— A gentle thought for today</span><div class="quote-doodle">✿</div></article>
+        </div>
+        <div class="bottom-note"><span>🫶</span><p><b>A note:</b> If stress feels too big to handle alone, reaching out to a trusted adult, teacher, or school counsellor is a strong next step.</p></div>
+      </section>
+
+      <section class="view" id="view-chat">
+        <div class="page-intro"><div class="eyebrow">A NON-JUDGEMENTAL SPACE</div><h1>Let's <span class="gradient-text">untangle</span> it.</h1><p>You can talk about school pressure, deadlines, or whatever's on your mind.</p></div>
+        <div class="chat-layout">
+          <div class="chat-card">
+            <div class="chat-header"><div class="bot-avatar">☁️</div><div><b>Bloom buddy</b><small><span class="online-dot"></span> Here to listen</small></div><span class="chat-pill">AI COMPANION</span></div>
+            <div class="chat-messages" id="chatMessages"><div class="message bot"><div class="msg-avatar">🌱</div><div class="bubble">Hey! I'm glad you're here. What's been taking up space in your mind lately? You can start anywhere. 💛</div></div></div>
+            <div class="suggestions" id="suggestions"><button>I'm overwhelmed with exams</button><button>Help me make a study plan</button><button>I just need to vent</button></div>
+            <form class="chat-form" id="chatForm"><input id="chatInput" autocomplete="off" placeholder="Type what's on your mind..." maxlength="2000"><button class="send-btn" aria-label="Send message">➤</button></form>
+            <div class="chat-disclaimer">Bloom is a supportive school-project prototype, not a therapist or emergency service. Avoid sharing personal details.</div>
+          </div>
+          <aside class="chat-side"><div class="side-tip"><span class="tip-emoji">🫧</span><h3>It's okay to pause.</h3><p>You don't have to solve everything in one conversation. One small step is enough.</p></div><div class="side-tip lavender"><span class="tip-emoji">🌿</span><h3>Try a reset</h3><p>A one-minute breathing break can help you slow down and refocus.</p><button class="text-link" data-go="toolkit">Explore calm tools →</button></div></aside>
+        </div>
+      </section>
+
+      <section class="view" id="view-planner">
+        <div class="page-intro"><div class="eyebrow">LESS CHAOS, MORE CLARITY</div><h1>Your study <span class="gradient-text">corner.</span></h1><p>Turn the big, scary pile into small, doable steps.</p></div>
+        <div class="planner-layout">
+          <div class="panel add-task-panel"><div class="panel-top"><div><div class="eyebrow">START SMALL</div><h3>Add a task</h3></div><span class="panel-icon peach">＋</span></div>
+            <form id="taskForm" class="task-form"><label for="taskName">What would you like to work on?</label><input id="taskName" placeholder="e.g. Revise biology chapter 3" maxlength="100" required><div class="form-row"><div><label for="taskSubject">Subject</label><select id="taskSubject"><option>General</option><option>Mathematics</option><option>Science</option><option>English</option><option>Social Science</option><option>Other</option></select></div><div><label for="taskTime">Time needed</label><select id="taskTime"><option value="15">15 min</option><option value="25" selected>25 min</option><option value="45">45 min</option><option value="60">1 hour</option></select></div></div><button class="btn btn-primary full-btn">Add to my list <span>＋</span></button></form>
+            <div class="planner-encourage">🌼 Remember: breaks are part of the plan, too.</div>
+          </div>
+          <div class="panel tasks-panel"><div class="panel-top"><div><div class="eyebrow">YOUR LITTLE CHECKLIST</div><h3>Today's tasks</h3></div><span class="task-count" id="taskCount">0 tasks</span></div><div class="task-list" id="taskList"><div class="empty-state"><span>🪴</span><b>A fresh page!</b><p>Add one small task to get started.</p></div></div><div class="task-footer"><span id="remainingText">You've got this.</span><button class="clear-btn" id="clearDone">Clear completed</button></div></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-toolkit">
+        <div class="page-intro"><div class="eyebrow">A POCKETFUL OF CALM</div><h1>Find your <span class="gradient-text">soft reset.</span></h1><p>Small tools for the moments when everything feels a bit much.</p></div>
+        <div class="breath-layout">
+          <div class="panel breathing-panel"><div class="eyebrow">01 / BREATHE WITH ME</div><h2>One minute.<br>A little more room.</h2><p>Follow the circle. Breathe in as it grows, and out as it gently shrinks. Keep it comfortable—never force your breath.</p>
+            <div class="breath-stage"><div class="breath-halo"></div><div class="breath-circle" id="breathCircle"><span id="breathLabel">Ready?</span></div></div>
+            <div class="breath-controls"><button class="btn btn-primary" id="breathStart">Start breathing <span>→</span></button><button class="btn btn-quiet" id="breathStop" disabled>Stop</button></div><div class="breath-count" id="breathCount">60 seconds · Go at your own pace</div>
+          </div>
+          <div class="tool-stack">
+            <article class="tool-card"><span class="tool-emoji">🧠</span><div class="eyebrow">02 / CLEAR YOUR HEAD</div><h3>The brain-dump</h3><p>Write down everything on your mind. No order, no judgement. Then circle just one thing you can act on.</p><button class="text-link" id="brainDumpBtn">Open a brain dump ↗</button></article>
+            <article class="tool-card peach-card"><span class="tool-emoji">⏳</span><div class="eyebrow">03 / FOCUS GENTLY</div><h3>Try a 5-minute start</h3><p>Choose one tiny task and work on it for just five minutes. You can stop after that if you need to.</p><div class="mini-timer"><b id="miniTimer">05:00</b><button id="timerBtn">Start timer</button></div></article>
+            <article class="tool-card mint-card"><span class="tool-emoji">💬</span><div class="eyebrow">04 / REACH OUT</div><h3>You don't have to do it alone.</h3><p>Consider talking to a trusted friend, parent, teacher, or school counsellor about what's going on.</p></article>
+          </div>
+        </div>
+        <div class="bottom-note"><span>💚</span><p>These activities are general wellbeing tools, not treatment. If you feel unsafe or might hurt yourself, tell a trusted adult immediately and contact local emergency support.</p></div>
+      </section>
+
+      <footer class="footer"><span>✿ Bloom</span><span>Made with care · Student wellbeing project</span><span>Take it one day at a time.</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <dialog id="dumpDialog" class="dump-dialog"><form method="dialog"><button class="dialog-close" aria-label="Close">×</button></form><div class="eyebrow">NO NEED TO MAKE IT PRETTY</div><h2>Let it all out.</h2><p>Write whatever's on your mind. This stays in this browser tab and isn't sent to the AI.</p><textarea id="dumpText" placeholder="Right now, I'm thinking about..." rows="7"></textarea><button class="btn btn-primary" id="saveDump">Save in this session</button><small id="dumpSaved"></small></dialog>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
